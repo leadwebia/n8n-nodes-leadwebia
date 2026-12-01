@@ -1,6 +1,6 @@
 {
   "name": "n8n-nodes-leadwebia",
-  "version": "0.2.0",
+  "version": "0.2.1",
   "description": "n8n community node for LeadWebia: find local businesses on Google Maps with their emails and phones, manage leads, prospect reports and website audits.",
   "license": "MIT",
   "homepage": "https://leadwebia.com",
