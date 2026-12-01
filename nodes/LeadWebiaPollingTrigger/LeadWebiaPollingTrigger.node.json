@@ -1,0 +1,10 @@
+{
+	"node": "n8n-nodes-leadwebia.leadWebiaPollingTrigger",
+	"nodeVersion": "1.0",
+	"codexVersion": "1.0",
+	"categories": ["Sales", "Marketing & Content"],
+	"resources": {
+		"credentialDocumentation": [{ "url": "https://leadwebia.com/docs/api" }],
+		"primaryDocumentation": [{ "url": "https://github.com/leadwebia/n8n-nodes-leadwebia?tab=readme-ov-file" }]
+	}
+}

@@ -1,0 +1,192 @@
+import type { INodeProperties } from 'n8n-workflow';
+
+const show = (operation: string[]) => ({ show: { resource: ['lead'], operation } });
+
+export const websiteFilterOptions = [
+	{ name: 'Any', value: 'any' },
+	{ name: 'With Website', value: 'with' },
+	{ name: 'Without Website', value: 'without', description: 'A social page or directory counts as none' },
+	{ name: 'Social Page or Directory Only', value: 'social_or_directory' },
+];
+
+export const leadDescription: INodeProperties[] = [
+	{
+		displayName: 'Operation',
+		name: 'operation',
+		type: 'options',
+		noDataExpression: true,
+		displayOptions: { show: { resource: ['lead'] } },
+		options: [
+			{
+				name: 'Get',
+				value: 'get',
+				action: 'Get a lead',
+				description: 'Get every detail of a lead: contacts, socials, reviews, website audit',
+			},
+			{
+				name: 'Get Many',
+				value: 'getAll',
+				action: 'Get many leads',
+				description: 'List your saved leads with filters',
+			},
+			{
+				name: 'Set Status',
+				value: 'setStatus',
+				action: 'Set the CRM status of a lead',
+				description: 'Move a lead to a CRM status (e.g. Contacted, Won)',
+			},
+			{
+				name: 'Write Outreach Message',
+				value: 'outreachMessage',
+				action: 'Write an outreach message for a lead',
+				description: 'Write a personalized cold email for the lead with AI, from its website and reviews',
+			},
+		],
+		default: 'get',
+	},
+	{
+		displayName: 'Place ID',
+		name: 'placeId',
+		type: 'string',
+		required: true,
+		default: '',
+		description: 'The Google Maps place ID of the lead (place_id)',
+		displayOptions: show(['get', 'setStatus', 'outreachMessage']),
+	},
+	{
+		displayName: 'Status Name or ID',
+		name: 'status',
+		type: 'options',
+		typeOptions: { loadOptionsMethod: 'getLeadStatuses' },
+		required: true,
+		default: '',
+		description:
+			'The CRM status to set. Choose from the list, or specify an ID using an <a href="https://docs.n8n.io/code/expressions/">expression</a>.',
+		displayOptions: show(['setStatus']),
+	},
+	{
+		displayName: 'Options',
+		name: 'outreachOptions',
+		type: 'collection',
+		placeholder: 'Add Option',
+		default: {},
+		displayOptions: show(['outreachMessage']),
+		options: [
+			{
+				displayName: 'Agency Name',
+				name: 'agency_name',
+				type: 'string',
+				default: '',
+			},
+			{
+				displayName: 'Language',
+				name: 'language',
+				type: 'string',
+				default: '',
+				placeholder: 'e.g. en',
+				description: 'ISO 639-1 code. By default, the language of the lead\'s country.',
+			},
+			{
+				displayName: 'Sender Name',
+				name: 'sender_name',
+				type: 'string',
+				default: '',
+			},
+		],
+	},
+	{
+		displayName: 'Return All',
+		name: 'returnAll',
+		type: 'boolean',
+		default: false,
+		description: 'Whether to return all results or only up to a given limit',
+		displayOptions: show(['getAll']),
+	},
+	{
+		displayName: 'Limit',
+		name: 'limit',
+		type: 'number',
+		typeOptions: { minValue: 1 },
+		default: 50,
+		description: 'Max number of results to return',
+		displayOptions: { show: { resource: ['lead'], operation: ['getAll'], returnAll: [false] } },
+	},
+	{
+		displayName: 'Filters',
+		name: 'leadFilters',
+		type: 'collection',
+		placeholder: 'Add Filter',
+		default: {},
+		displayOptions: show(['getAll']),
+		options: [
+			{
+				displayName: 'Business Name Contains',
+				name: 'q',
+				type: 'string',
+				default: '',
+			},
+			{
+				displayName: 'CMS',
+				name: 'cms',
+				type: 'string',
+				default: '',
+				placeholder: 'e.g. WordPress',
+				description: 'Website platform; "none" = unknown',
+			},
+			{
+				displayName: 'Has Email',
+				name: 'has_email',
+				type: 'boolean',
+				default: true,
+			},
+			{
+				displayName: 'Outdated WordPress',
+				name: 'cms_outdated',
+				type: 'boolean',
+				default: true,
+				description: 'Whether the website runs a WordPress version behind the latest release',
+			},
+			{
+				displayName: 'Search ID',
+				name: 'search_id',
+				type: 'number',
+				default: 0,
+				description: 'Only the leads of this search',
+			},
+			{
+				displayName: 'Sort',
+				name: 'sort',
+				type: 'options',
+				options: [
+					{ name: 'Name', value: 'name' },
+					{ name: 'Newest', value: 'newest' },
+					{ name: 'Rating', value: 'rating' },
+					{ name: 'Reviews', value: 'reviews' },
+					{ name: 'Status', value: 'status' },
+				],
+				default: 'newest',
+			},
+			{
+				displayName: 'Status',
+				name: 'status',
+				type: 'string',
+				default: '',
+				description: 'CRM status ID or name; "none" = no status',
+			},
+			{
+				displayName: 'Uses Ads',
+				name: 'uses_ads',
+				type: 'boolean',
+				default: true,
+				description: 'Whether the website has advertising pixels',
+			},
+			{
+				displayName: 'Website',
+				name: 'website',
+				type: 'options',
+				options: websiteFilterOptions,
+				default: 'any',
+			},
+		],
+	},
+];

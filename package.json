@@ -1,0 +1,64 @@
+{
+  "name": "n8n-nodes-leadwebia",
+  "version": "0.2.0",
+  "description": "n8n community node for LeadWebia: find local businesses on Google Maps with their emails and phones, manage leads, prospect reports and website audits.",
+  "license": "MIT",
+  "homepage": "https://leadwebia.com",
+  "keywords": [
+    "n8n-community-node-package",
+    "n8n",
+    "leadwebia",
+    "lead generation",
+    "local business leads",
+    "email finder",
+    "website contacts",
+    "tech stack",
+    "pagespeed"
+  ],
+  "author": {
+    "name": "LeadWebia",
+    "email": "hello@leadwebia.com",
+    "url": "https://leadwebia.com"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/leadwebia/n8n-nodes-leadwebia.git"
+  },
+  "scripts": {
+    "build": "n8n-node build",
+    "build:watch": "tsc --watch",
+    "dev": "n8n-node dev",
+    "lint": "n8n-node lint",
+    "lint:fix": "n8n-node lint --fix",
+    "release": "n8n-node release",
+    "prepublishOnly": "n8n-node prerelease"
+  },
+  "files": [
+    "dist"
+  ],
+  "n8n": {
+    "n8nNodesApiVersion": 1,
+    "strict": true,
+    "credentials": [
+      "dist/credentials/LeadWebiaApi.credentials.js"
+    ],
+    "nodes": [
+      "dist/nodes/LeadWebia/LeadWebia.node.js",
+      "dist/nodes/LeadWebiaTrigger/LeadWebiaTrigger.node.js",
+      "dist/nodes/LeadWebiaPollingTrigger/LeadWebiaPollingTrigger.node.js"
+    ]
+  },
+  "devDependencies": {
+    "@n8n/node-cli": "^0.58.9",
+    "eslint": "9.32.0",
+    "prettier": "3.6.2",
+    "release-it": "^21.1.0",
+    "typescript": "5.9.2"
+  },
+  "peerDependencies": {
+    "n8n-workflow": "*"
+  },
+  "bugs": {
+    "url": "https://github.com/leadwebia/n8n-nodes-leadwebia/issues"
+  }
+}

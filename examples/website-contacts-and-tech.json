@@ -1,0 +1,75 @@
+{
+  "id": "LeadWebiaExample01",
+  "name": "LeadWebia: contacts and tech stack of a list of business websites",
+  "nodes": [
+    {
+      "parameters": {},
+      "id": "6f1c2a10-0000-4000-8000-000000000001",
+      "name": "When clicking 'Execute workflow'",
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [0, 0]
+    },
+    {
+      "parameters": {
+        "jsCode": "// Replace with your own list, or use a Google Sheets / CSV node instead.\nreturn [\n  { json: { website: 'wordpress.org' } },\n  { json: { website: 'leadwebia.com' } },\n];"
+      },
+      "id": "6f1c2a10-0000-4000-8000-000000000002",
+      "name": "Websites",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [220, 0]
+    },
+    {
+      "parameters": {
+        "resource": "website",
+        "operation": "findContacts",
+        "url": "={{ $json.website }}"
+      },
+      "id": "6f1c2a10-0000-4000-8000-000000000003",
+      "name": "Find Contacts",
+      "type": "n8n-nodes-leadwebia.leadWebia",
+      "typeVersion": 1,
+      "position": [440, 0]
+    },
+    {
+      "parameters": {
+        "resource": "website",
+        "operation": "detectTechnology",
+        "url": "={{ $('Websites').item.json.website }}"
+      },
+      "id": "6f1c2a10-0000-4000-8000-000000000004",
+      "name": "Detect Technology",
+      "type": "n8n-nodes-leadwebia.leadWebia",
+      "typeVersion": 1,
+      "position": [660, 0]
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            { "id": "a1", "name": "website", "value": "={{ $('Websites').item.json.website }}", "type": "string" },
+            { "id": "a2", "name": "emails", "value": "={{ $('Find Contacts').item.json.emails.join(', ') }}", "type": "string" },
+            { "id": "a3", "name": "phones", "value": "={{ $('Find Contacts').item.json.phones.join(', ') }}", "type": "string" },
+            { "id": "a4", "name": "cms", "value": "={{ $json.cms }}", "type": "string" },
+            { "id": "a5", "name": "has_ssl", "value": "={{ $json.has_ssl }}", "type": "boolean" }
+          ]
+        },
+        "options": {}
+      },
+      "id": "6f1c2a10-0000-4000-8000-000000000005",
+      "name": "Lead row",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [880, 0]
+    }
+  ],
+  "connections": {
+    "When clicking 'Execute workflow'": { "main": [[{ "node": "Websites", "type": "main", "index": 0 }]] },
+    "Websites": { "main": [[{ "node": "Find Contacts", "type": "main", "index": 0 }]] },
+    "Find Contacts": { "main": [[{ "node": "Detect Technology", "type": "main", "index": 0 }]] },
+    "Detect Technology": { "main": [[{ "node": "Lead row", "type": "main", "index": 0 }]] }
+  },
+  "settings": { "executionOrder": "v1" },
+  "pinData": {}
+}
